@@ -2,9 +2,9 @@
 
 [中文](README.md) · [Try without installing](#try-it-on-the-slide-you-dread-presenting) · [Install in Codex](#install-in-codex) · [Download ZIP](https://github.com/qianshan-stel-dev/ppt-rehearsal/releases/download/v0.1.0/ppt-rehearsal-v0.1.0.zip) · [MIT](LICENSE)
 
-**Someone in the audience missed your last sentence. You forgot your next one. Can a glance at the slide get you both back on track?**
+**Each slide makes sense on its own. Why is it so hard to get from one to the next?**
 
-[PPT Rehearsal](SKILL.md) is a skill for AI agents. Give it one slide and it flags what a listener might misread. Include the slides on either side and it can rehearse the transition, right down to the line you say before you click.
+[PPT Rehearsal](SKILL.md) is a skill for AI agents that helps you spot gaps in your argument. The agent starts in the middle of your deck with the speaker notes hidden. What would a listener have to guess? Then it rehearses the transition and suggests what to say before and after you click.
 
 ## You have five seconds. How many more chairs do we need?
 
@@ -14,25 +14,22 @@ You're at a volunteer meeting for Saturday's lecture. You tune back in just as s
 >
 > 120 people registered. We've set out 75 chairs. How many more do we need?
 
-If you got 45, your math was fine. A detail got left behind on slide 1. **Only confirmed guests can come in, and 80 people confirmed.**
+If you got 45, your math was fine. Slide 1 said that only confirmed guests could come in. Just 80 people confirmed.
 
-If all 75 chairs are for guests and each guest needs a seat, we're 5 short. In a text rehearsal, the agent suggested the title "We need 5 more chairs." Then we changed the brief.
+**Both numbers on slide 2 are correct. The number you needed, 80, disappeared when the speaker clicked.**
 
-> "I'd like to give everyone five seconds to work it out before I show the answer. All I have is a clicker."
+With 75 chairs for 80 guests, we're 5 short. On the first pass, the agent suggested the title "We need 5 more chairs." That works if you're assigning jobs. But we wanted to give the volunteers five seconds to work it out. The title gave away the answer.
 
-That new title would give the answer away. On the second pass, the agent suggested splitting slide 2 into two static slides. Keep the numbers in place and reveal the answer with one click.
+On the second pass, the agent suggested splitting slide 2 into two static slides. Both show 80 confirmed guests and 75 chairs in the same positions. The first asks the question. One click brings up the answer. That gives us four slides in all.
 
-| Pause for 5 seconds | Click once |
+| What the audience sees | What the speaker says |
 | --- | --- |
-| 80 confirmed guests, one seat each | 80 confirmed guests, one seat each |
-| 75 chairs already in place | 75 chairs already in place |
-| **How many more do we need?** | **80 − 75 = 5 more chairs** |
+| Guest list with 80 confirmed names | "Let's make sure everyone on this list has a seat." |
+| **80 confirmed guests**, **75 chairs** | "One seat per person. How many more chairs do we need?" *[Wait five seconds, then click.]* |
+| **80 − 75 = 5** appears below the two counts | "We need those five chairs in place before the doors open. What time should we get here?" |
+| Volunteer assignments and arrival time | "The lecture starts at two on Saturday. Let's get here half an hour early, at 1:30." |
 
-The speaker gets a cue for the next slide, too.
-
-> "Five more chairs. Now, what time do we need to be there?"
->
-> *[Click to show volunteer assignments]* "The lecture starts at two on Saturday. We're due half an hour early, so let's meet at 1:30."
+The headcount carries over from the guest list to the seating slide. The question about timing gives people a reason to look at the volunteer schedule.
 
 <details>
 <summary>Copy the three slides and try both rounds yourself</summary>
@@ -67,36 +64,36 @@ If you haven't installed the skill, replace `$ppt-rehearsal` with the [standalon
 
 ## Try it on the slide you dread presenting
 
-**One screenshot is enough.** Send it with this prompt to any AI that can read images. No installation required. If you only have the text, paste it with the slide number.
+Take two screenshots, one of the slide you struggle with and one of the slide just before it. Send them in presentation order to an AI that can read images, along with this prompt. **No installation needed.** If you only have the text, paste it with slide numbers.
 
 ```text
-Leave my file unchanged. You missed the last sentence and just looked up.
-What might you misread on this slide? Point to the words or chart detail
-that gave you that impression. If you're missing information, say what's missing.
-Now try presenting it. Pick the hardest moment and give me a new title
-and one line I could say out loud.
+Leave my file unchanged. Imagine you missed a sentence and looked up at the second slide.
+What might you misunderstand? What should carry over from the first slide?
+If the order is wrong or a claim lacks evidence, flag that first.
+Now try the transition in my voice. Write the last line I'd say before the click
+and the first line I'd say after it. Mark exactly where I should click.
 ```
 
-To rehearse a transition, include the slides on either side and add "Start on the middle slide. Tell me exactly what to say before I click through to the next one."
+Only have one screenshot? Ask "What might you misread on this slide? Which words or numbers gave you that impression?"
 
-Screenshots work for feedback. To edit the slides themselves, attach the PPTX and use a tool that can edit PowerPoint files.
+To edit the slides themselves, attach the PPTX and use a tool that can edit PowerPoint files.
 
 ## What does a full review cover?
 
-Given the same three slides, the agent spotted the 45-chair mistake with the short prompt too. For a quick second opinion, start there. If you often revise a whole deck, the skill lets you repeat the same checks across slides and speaker notes.
+While you're still counting chairs, the speaker might have moved on to arrival times. We assume listeners can focus on one thing at a time. If they miss a sentence, where can they pick up the thread?
 
-We tried one more change. Two more guests confirmed, bringing the total to 82.
-
-The agent revised the text on the guest list slide and both seating slides. The calculation became **82 − 75 = 7**. The speaker notes changed from "five chairs" to "seven chairs." **The five-second pause stayed.** So did the volunteers' arrival time.
-
-Assume your listeners can focus on one thing at a time. If they tune out for a moment, where can they pick up the thread? The agent starts midway through with the notes hidden. Then it tries presenting with only the current slide and a speaker cue.
+The agent starts with the question your talk sets out to answer. If you lead with a conclusion, it checks how each section supports it. If you build a case step by step, it checks whether each new point follows from the last.
 
 | What to review | What to ask |
 | --- | --- |
-| [Argument](references/continuity.md) | If you lead with a claim, how does each section support it? If you build a case step by step, does each step follow from the last? |
+| [Argument](references/continuity.md) | If you cut this section, would the conclusion still hold? Does the ending answer the opening question? |
 | [Attention](references/attention.md) | What does a side-by-side comparison reveal? Without the arrow, would people still know where to look? |
-| [Delivery](references/live.md) | Where can you pause while people read the chart? If you go back a slide and advance again, do the cues still match? |
-| [Revisions](references/revision.md) | You changed a number. Do the later conclusions, chart labels and speaker notes still agree? |
+| [Delivery](references/live.md) | Where can you pause while people read the chart? After you click, can they still see the comparison you just mentioned? |
+| [Revisions](references/revision.md) | You changed a number. Which later claims, chart labels and speaker notes need to change too? |
+
+A short prompt also caught the 45-chair mistake in our three-slide test. If you often revise a whole deck, the skill helps you trace each change through the rest of the talk.
+
+We tried changing the number of confirmed guests from 80 to 82. The agent updated the guest list slide and both seating slides. The calculation became **82 − 75 = 7**. The speaker notes changed from "five chairs" to "seven chairs." The five-second pause and the volunteers' arrival time stayed the same.
 
 ## Install in Codex
 
@@ -115,9 +112,10 @@ Check that `~/.agents/skills/ppt-rehearsal/SKILL.md` exists. Type `$ppt-rehearsa
 
 ```text
 $ppt-rehearsal I'm giving this talk tomorrow. Read it as a listener,
-then rehearse it as the speaker. Find where I'd need to flip back a slide
-to explain something. Revise only that part and keep it in my voice.
-Start midway through that section. Do I still have to go back? Reply in English.
+then rehearse it as the speaker. Find the two slides where I'm most likely
+to lose people. Is a detail missing, or would a different order work better?
+Revise only that passage in my voice. Start midway through it and try again.
+Reply in English.
 ```
 
 <details>
