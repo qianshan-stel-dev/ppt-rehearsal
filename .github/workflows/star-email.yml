@@ -1,0 +1,58 @@
+name: Star email
+
+on:
+  watch:
+    types: [started]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.repository == 'qianshan-stel-dev/ppt-rehearsal' && (github.event_name == 'watch' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Notify owner via QQ Mail
+        env:
+          QQ_ADDRESS: ${{ secrets.STAR_QQ_ADDRESS }}
+          QQ_AUTH_CODE: ${{ secrets.STAR_QQ_AUTH_CODE }}
+        shell: python
+        run: |
+          import json
+          import os
+          import smtplib
+          import ssl
+          from email.message import EmailMessage
+          from email.utils import formatdate, make_msgid
+          from pathlib import Path
+
+          address = os.environ['QQ_ADDRESS'].strip()
+          code = os.environ['QQ_AUTH_CODE'].strip()
+          if not address or not code:
+              raise SystemExit('Configure STAR_QQ_ADDRESS and STAR_QQ_AUTH_CODE in Actions secrets.')
+
+          data = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+          repo = os.environ['GITHUB_REPOSITORY']
+          link = f'https://github.com/{repo}/stargazers'
+          msg = EmailMessage()
+          msg['From'] = msg['To'] = address
+          msg['Date'] = formatdate()
+          msg['Message-ID'] = make_msgid(domain='qq.com')
+          if os.environ['GITHUB_EVENT_NAME'] == 'watch':
+              user = data['sender']['login']
+              count = data['repository'].get('stargazers_count')
+              total = f'\n当前共 {count} 颗 Star。' if isinstance(count, int) else ''
+              msg['Subject'] = f'⭐ @{user} 给 PPT Rehearsal 点了 Star'
+              msg.set_content(f'@{user} 刚刚给 {repo} 点了 Star。{total}\n\n查看收藏者\n{link}')
+          else:
+              msg['Subject'] = 'PPT Rehearsal · Star 邮件通知测试'
+              msg.set_content(f'这是一封配置测试邮件，没有新增 Star。\n\n{link}')
+
+          try:
+              with smtplib.SMTP_SSL('smtp.qq.com', 465, timeout=30, context=ssl.create_default_context()) as server:
+                  server.login(address, code)
+                  server.send_message(msg)
+          except (OSError, smtplib.SMTPException) as exc:
+              raise SystemExit(f'QQ Mail delivery failed ({type(exc).__name__}).') from None
+          print('QQ Mail accepted the message.')
